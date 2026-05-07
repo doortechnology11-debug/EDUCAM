@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educam Academy — Inglés con Profesores en Vivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #1a2ecc;
+    --azul-medio: #2563eb;
+    --celeste: #38bdf8;
+    --celeste-claro: #bae6fd;
+    --blanco: #ffffff;
+    --gris-suave: #f0f6ff;
+    --oscuro: #0f172a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--oscuro);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6%;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(37,99,235,0.08);
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--azul);
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span { color: var(--celeste); }
+
+  .nav-cta {
+    background: var(--azul);
+    color: var(--blanco);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-cta:hover {
+    background: var(--azul-medio);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(26,46,204,0.3);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 6% 60px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #e8f0ff 0%, #f0f9ff 50%, #ffffff 100%);
+    z-index: 0;
+  }
+
+  .hero-circle-1 {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero-circle-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,46,204,0.08) 0%, transparent 70%);
+    bottom: -50px; left: -50px;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(56,189,248,0.12);
+    border: 1px solid rgba(56,189,248,0.3);
+    color: var(--azul-medio);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--celeste);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--oscuro);
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  h1 .highlight {
+    color: var(--azul);
+    position: relative;
+  }
+
+  h1 .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 0; right: 0;
+    height: 4px;
+    background: var(--celeste);
+    border-radius: 2px;
+    transform: scaleX(0);
+    animation: underline 0.6s 1s ease forwards;
+  }
+
+  @keyframes underline {
+    to { transform: scaleX(1); }
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 520px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-medio) 100%);
+    color: var(--blanco);
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(26,46,204,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(26,46,204,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--azul);
+    border: 2px solid var(--azul);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    background: var(--azul);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 52px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--azul);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: #64748b;
+    font-weight: 400;
+  }
+
+  /* URGENCIA */
+  .urgency-bar {
+    background: linear-gradient(135deg, var(--azul) 0%, #0ea5e9 100%);
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    position: relative;
+    z-index: 10;
+  }
+
+  .urgency-bar strong { font-family: 'Syne', sans-serif; }
+
+  .timer {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    background: rgba(255,255,255,0.2);
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-left: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* CÓMO FUNCIONA */
+  .section {
+    padding: 90px 6%;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--celeste);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    color: var(--oscuro);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    color: #64748b;
+    font-size: 1rem;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+  }
+
+  .step-card {
+    background: var(--gris-suave);
+    border-radius: 20px;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(37,99,235,0.06);
+  }
+
+  .step-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(26,46,204,0.1);
+  }
+
+  .step-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--azul), var(--celeste));
+  }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(26,46,204,0.08);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .step-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--oscuro);
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 0.88rem;
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  /* PRECIOS */
+  .pricing-section {
+    background: linear-gradient(135deg, #f8faff 0%, #e8f4ff 100%);
+    padding: 90px 6%;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .price-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 32px;
+    border: 2px solid rgba(37,99,235,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .price-card.featured {
+    border-color: var(--azul);
+    box-shadow: 0 20px 60px rgba(26,46,204,0.15);
+    transform: scale(1.03);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--azul), var(--celeste));
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-family: 'Syne', sans-serif;
+    white-space: nowrap;
+  }
+
+  .price-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .price-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--azul);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-old {
+    font-size: 1rem;
+    color: #94a3b8;
+    text-decoration: line-through;
+    margin-bottom: 6px;
+  }
+
+  .price-desc {
+    font-size: 0.88rem;
+    color: #64748b;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .price-features {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+
+  .price-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #374151;
+    padding: 7px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .price-features li:last-child { border-bottom: none; }
+
+  .check {
+    width: 20px; height: 20px;
+    background: linear-gradient(135deg, var(--azul), var(--celeste));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: white;
+    font-size: 0.65rem;
+  }
+
+  .price-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .price-btn.outlined {
+    background: transparent;
+    border: 2px solid var(--azul);
+    color: var(--azul);
+  }
+
+  .price-btn.outlined:hover {
+    background: var(--azul);
+    color: white;
+  }
+
+  .price-btn.filled {
+    background: linear-gradient(135deg, var(--azul), var(--azul-medio));
+    color: white;
+    box-shadow: 0 6px 20px rgba(26,46,204,0.3);
+  }
+
+  .price-btn.filled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(26,46,204,0.4);
+  }
+
+  /* MODAL DE REGISTRO */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 28px;
+    padding: 50px 44px;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+    animation: modalIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: #f1f5f9;
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: #e2e8f0; }
+
+  .modal-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--azul);
+    margin-bottom: 8px;
+  }
+
+  .modal-logo span { color: var(--celeste); }
+
+  .modal h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--oscuro);
+    margin-bottom: 6px;
+  }
+
+  .modal-sub {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--oscuro);
+    transition: border-color 0.2s;
+    outline: none;
+    background: white;
+  }
+
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--azul-medio);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--azul), var(--azul-medio));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(26,46,204,0.3);
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(26,46,204,0.4);
+  }
+
+  .form-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .form-privacy {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+
+  .success-state {
+    text-align: center;
+    padding: 20px 0;
+    display: none;
+  }
+
+  .success-icon {
+    font-size: 3.5rem;
+    margin-bottom: 16px;
+  }
+
+  .success-state h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--oscuro);
+    margin-bottom: 10px;
+  }
+
+  .success-state p {
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--oscuro);
+    color: white;
+    text-align: center;
+    padding: 40px 6%;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: white;
+  }
+
+  .footer-logo span { color: var(--celeste); }
+
+  .footer-text {
+    font-size: 0.82rem;
+    color: #64748b;
+  }
+
+  /* URGENCY COUNTDOWN */
+  .countdown-section {
+    background: var(--oscuro);
+    color: white;
+    padding: 50px 6%;
+    text-align: center;
+  }
+
+  .countdown-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .countdown-sub {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+  }
+
+  .countdown-boxes {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .countdown-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px 28px;
+    min-width: 90px;
+  }
+
+  .countdown-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--celeste);
+    display: block;
+    line-height: 1;
+  }
+
+  .countdown-label {
+    font-size: 0.72rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .modal { padding: 36px 24px; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-secondary { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  🔥 <strong>Precio de lanzamiento:</strong> Certificación
+  <del style="opacity:0.6">$80</del> → solo <strong>$30</strong>
+  <span class="timer" id="mini-timer">23:47:12</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-text">educam<span>Academy</span></div>
+  <button class="nav-cta" onclick="openModal()">Empezar gratis →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-circle-1"></div>
+  <div class="hero-circle-2"></div>
+  <div class="hero-content">
+    <div class="badge">
+      <div class="badge-dot"></div>
+      Clases en vivo disponibles ahora
+    </div>
+    <h1>
+      Aprende inglés gratis con<br>
+      <span class="highlight">profesores en vivo</span>
+    </h1>
+    <p class="hero-sub">
+      Accede a clases en tiempo real sin pagar nada. Certifícate cuando estés listo y transforma tu carrera profesional.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">Empezar ahora — Es gratis</button>
+      <button class="btn-secondary">Ver cómo funciona ↓</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Clases gratuitas</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">En vivo</span>
+        <span class="stat-label">Con profesor real</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">$30</span>
+        <span class="stat-label">Solo la certificación</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="section">
+  <div class="section-label">Proceso simple</div>
+  <h2 class="section-title">¿Cómo funciona?</h2>
+  <p class="section-sub">En 4 pasos tienes tu certificado de inglés sin gastar nada en las clases.</p>
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <span class="step-icon">📋</span>
+      <div class="step-title">Regístrate gratis</div>
+      <p class="step-desc">Crea tu cuenta en segundos. Sin tarjeta de crédito. Acceso inmediato.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <span class="step-icon">🎓</span>
+      <div class="step-title">Asiste a clases en vivo</div>
+      <p class="step-desc">Clases con profesores reales por Zoom. Horarios flexibles adaptados a ti.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <span class="step-icon">📈</span>
+      <div class="step-title">Completa el curso</div>
+      <p class="step-desc">Avanza a tu ritmo. Módulos grabados disponibles 24/7 para repasar.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <span class="step-icon">🏆</span>
+      <div class="step-title">Certifícate por $30</div>
+      <p class="step-desc">Obtén tu certificado oficial. Solo pagas cuando decides certificarte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN URGENCIA -->
+<section class="countdown-section">
+  <div class="countdown-title">⚡ Precio especial de lanzamiento</div>
+  <p class="countdown-sub">La certificación sube a $80 cuando termine este período</p>
+  <div class="countdown-boxes">
+    <div class="countdown-box">
+      <span class="countdown-num" id="days">02</span>
+      <div class="countdown-label">Días</div>
+    </div>
+    <div class="countdown-box">
+      <span class="countdown-num" id="hours">23</span>
+      <div class="countdown-label">Horas</div>
+    </div>
+    <div class="countdown-box">
+      <span class="countdown-num" id="minutes">47</span>
+      <div class="countdown-label">Minutos</div>
+    </div>
+    <div class="countdown-box">
+      <span class="countdown-num" id="seconds">12</span>
+      <div class="countdown-label">Segundos</div>
+    </div>
+  </div>
+  <button class="btn-primary" onclick="openModal()" style="font-size:1rem; padding: 16px 40px;">
+    Quiero el precio de $30 →
+  </button>
+</section>
+
+<!-- PRECIOS -->
+<section class="pricing-section">
+  <div style="text-align:center; margin-bottom: 56px;">
+    <div class="section-label" style="justify-content:center; display:flex;">Planes</div>
+    <h2 class="section-title">Simple y transparente</h2>
+    <p class="section-sub" style="margin: 0 auto;">Las clases siempre son gratis. Solo pagas si decides certificarte.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-label">Acceso libre</div>
+      <div class="price-amount">$0</div>
+      <p class="price-desc">Clases en vivo con profesor real. Sin costo, sin límite de tiempo.</p>
+      <ul class="price-features">
+        <li><div class="check">✓</div> Clases en vivo grupales</li>
+        <li><div class="check">✓</div> Grabaciones de sesiones</li>
+        <li><div class="check">✓</div> Material de estudio</li>
+        <li><div class="check">✓</div> Comunidad de estudiantes</li>
+      </ul>
+      <button class="price-btn outlined" onclick="openModal()">Empezar gratis</button>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-badge">🔥 Más popular</div>
+      <div class="price-label">Certificación</div>
+      <div class="price-old">Precio normal: $80</div>
+      <div class="price-amount">$30</div>
+      <p class="price-desc">Certifícate al terminar el curso. Precio de lanzamiento por tiempo limitado.</p>
+      <ul class="price-features">
+        <li><div class="check">✓</div> Todo lo del plan libre</li>
+        <li><div class="check">✓</div> Certificado oficial</li>
+        <li><div class="check">✓</div> Válido para empleadores</li>
+        <li><div class="check">✓</div> Descargable en PDF</li>
+      </ul>
+      <button class="price-btn filled" onclick="openModal()">Registrarme y certificarme</button>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL REGISTRO -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo">educam<span>Academy</span></div>
+
+    <div id="form-state">
+      <h2>Empieza gratis hoy</h2>
+      <p class="modal-sub">Clases en vivo con profesor real. Sin tarjeta de crédito.</p>
+
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" id="field-name" placeholder="Tu nombre" />
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="field-email" placeholder="correo@ejemplo.com" />
+      </div>
+      <div class="form-group">
+        <label>WhatsApp (con código de país)</label>
+        <input type="tel" id="field-phone" placeholder="+57 300 000 0000" />
+      </div>
+      <div class="form-group">
+        <label>¿En qué país estás?</label>
+        <select id="field-country">
+          <option value="">Selecciona tu país</option>
+          <option value="Colombia">🇨🇴 Colombia</option>
+          <option value="Argentina">🇦🇷 Argentina</option>
+          <option value="Panama">🇵🇦 Panamá</option>
+          <option value="Mexico">🇲🇽 México</option>
+          <option value="Venezuela">🇻🇪 Venezuela</option>
+          <option value="Ecuador">🇪🇨 Ecuador</option>
+          <option value="Peru">🇵🇪 Perú</option>
+          <option value="Chile">🇨🇱 Chile</option>
+          <option value="Otro">🌎 Otro</option>
+        </select>
+      </div>
+      <button class="form-submit" id="submit-btn" onclick="submitForm()">
+        Quiero empezar gratis →
+      </button>
+      <p class="form-privacy">🔒 Tus datos están seguros. No spam, nunca.</p>
+    </div>
+
+    <div class="success-state" id="success-state">
+      <div class="success-icon">🎉</div>
+      <h3>¡Estás dentro!</h3>
+      <p>Revisa tu correo en los próximos minutos. Te enviamos el link para tu primera clase en vivo.<br><br>
+      <strong>Recuerda:</strong> Tu precio de certificación de $30 está reservado por 48 horas.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">educam<span>Academy</span></div>
+  <p class="footer-text">© 2025 Educam Academy. Transformando carreras con inglés real.</p>
+</footer>
+
+<script>
+  // MODAL
+  function openModal() {
+    document.getElementById('modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  // FORMULARIO → GOOGLE SHEETS
+  async function submitForm() {
+    const name = document.getElementById('field-name').value.trim();
+    const email = document.getElementById('field-email').value.trim();
+    const phone = document.getElementById('field-phone').value.trim();
+    const country = document.getElementById('field-country').value;
+
+    if (!name || !email || !country) {
+      alert('Por favor completa nombre, correo y país.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert('Por favor ingresa un correo válido.');
+      return;
+    }
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Registrando...';
+
+    // ⚠️ REEMPLAZA ESTA URL CON TU GOOGLE APPS SCRIPT URL
+    const GOOGLE_SCRIPT_URL = 'TU_GOOGLE_APPS_SCRIPT_URL_AQUI';
+
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: name,
+          email: email,
+          whatsapp: phone,
+          pais: country,
+          fecha: new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }),
+          fuente: 'Landing Page'
+        })
+      });
+
+      document.getElementById('form-state').style.display = 'none';
+      document.getElementById('success-state').style.display = 'block';
+
+    } catch (error) {
+      // En modo no-cors no podemos leer la respuesta, asumimos éxito
+      document.getElementById('form-state').style.display = 'none';
+      document.getElementById('success-state').style.display = 'block';
+    }
+  }
+
+  // COUNTDOWN
+  function updateCountdown() {
+    const endTime = localStorage.getItem('educam_end') || (() => {
+      const t = new Date().getTime() + (2 * 24 * 60 * 60 * 1000) + (23 * 60 * 60 * 1000);
+      localStorage.setItem('educam_end', t);
+      return t;
+    })();
+
+    const now = new Date().getTime();
+    const diff = endTime - now;
+
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '00';
+      document.getElementById('hours').textContent = '00';
+      document.getElementById('minutes').textContent = '00';
+      document.getElementById('seconds').textContent = '00';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('days').textContent = String(days).padStart(2, '0');
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+    // Mini timer nav
+    document.getElementById('mini-timer').textContent =
+      `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+</body>
+</html>
